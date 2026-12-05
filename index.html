@@ -75,7 +75,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);outline:none}
   <h2>Ce que j'utilise</h2>
   <div class="it">
     <h3><a href="https://vitastrong.fr/?coupon=PACEFULL" style="text-decoration:none">Vitastrong ↗</a></h3>
-    <div class="what"><span class="ds">Compléments alimentaires</span>-15 % avec mon code</div>
+    <div class="what"><span class="ds">Compléments alimentaires</span><span id="vsPromo">-10 % avec mon code</span></div>
     <button class="cp" type="button" data-code="PACEFULL">PACEFULL <span>Copier</span></button>
   </div>
   <div class="it">
@@ -174,6 +174,8 @@ footer small{display:block;margin-top:10px;color:var(--mut);font-size:12px}
   document.getElementById('next').addEventListener('click',()=>go(cur()+1));
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1);});
   strip.addEventListener('scroll',()=>{cnt.textContent=(cur()+1)+' / '+figs.length;},{passive:true});
+  const vs=document.getElementById('vsPromo');
+  if(vs&&Date.now()<Date.parse('2026-12-07T23:59:59+01:00'))vs.textContent='-15 % avec mon code jusqu\'au 7 décembre';
   for(const b of document.querySelectorAll('.cp')){
     b.addEventListener('click',async()=>{
       const lab=b.querySelector('span');
